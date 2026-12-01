@@ -81,22 +81,20 @@ identidade da Honorarium. Nunca copiar logo, textos ou marca de terceiros.
 Feito:
 1. Ajustes de base (idioma, fuso, view eficiente) e testes
 2. Carga dos 16 artigos e ação de publicar no admin
-3. Nova home: cabeçalho, hero com busca (ainda só visual), grade de categorias
-4. Paleta e fontes da Honorarium aplicadas
+3. Home com categorias, destaques e busca funcional
+4. Passo 2: página de categoria com artigos publicados e paginação
+5. Passo 3: página de artigo com resposta, passo a passo, vídeo e relacionados
+6. Passo 4: campo `destaque` e seção Destaques na home
+7. Passo 5: busca no servidor com normalização para ignorar acentos
+8. Paleta e fontes da Honorarium aplicadas
 
 Próximos passos, nesta ordem:
-- Passo 2: página de categoria (lista os artigos da categoria, com paginação) e
-  ligar os cartões da home a ela
-- Passo 3: página própria de cada artigo (URL única), com resposta, passo a passo
-  numerado, vídeo e artigos relacionados
-- Passo 4: campo `destaque` no Artigo (migração) e seção Destaques na home
-- Passo 5: busca no servidor com página de resultados, ignorando acentos
-  (no SQLite, `icontains` não ignora acentos: precisa normalizar). Hoje o campo de
-  busca da home ainda não funciona
-- Passo 6: testes finais e ajustes para celular
-- Depois: Git (`git init`, `.gitignore` com .venv, db.sqlite3, media, .idea),
-  converter o vídeo de .mov para .mp4 (hoje o `<source>` usa video/quicktime, que
-  falha em alguns navegadores), trocar o logo provisório pelo oficial
+- Passo 6: executar a suíte de testes e revisar a experiência em telas pequenas
+- Atualizar `.gitignore` para incluir `media/` e `.idea/`, se esses arquivos não
+  devem ser versionados (o repositório Git já existe)
+- Adicionar o artigo sobre como gerar o contrato, usando a documentação do produto
+- Converter o vídeo de .mov para .mp4, se o arquivo-fonte estiver disponível
+- Trocar o logo provisório pelo oficial
 
 Antes de qualquer publicação real: trocar SECRET_KEY, DEBUG=False, definir ALLOWED_HOSTS.
 

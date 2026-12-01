@@ -1,0 +1,18 @@
+PRÉVIA NO RENDER — COMO APLICAR
+
+1. Descompacte este arquivo na pasta raiz do seu projeto central-ajuda-honorarium, substituindo config/settings.py e config/wsgi.py quando solicitado.
+2. No Terminal do VS Code, confirme que está na raiz do projeto (a pasta que contém manage.py) e rode:
+
+   git rm -r --cached -q -f .venv
+   git add .gitignore build.sh render.yaml requirements.txt config/settings.py config/wsgi.py
+   git status --short
+
+O primeiro comando remove o ambiente virtual do Git, mas deixa a pasta .venv no seu Mac. Confira a lista apresentada antes de continuar.
+3. Se a lista estiver correta, publique os arquivos no GitHub:
+
+   git commit -m "Preparar previa no Render"
+   git push origin main
+
+4. No Render, escolha New > Blueprint, conecte o repositório central-ajuda-honorarium e crie o serviço descrito em render.yaml. O Render gera o link público quando o deploy terminar.
+
+A prévia usa SQLite e o plano gratuito. Ela serve para demonstração; alterações feitas pelo painel e novos vídeos enviados não são persistidos. Os vídeos que já estão dentro do repositório são incluídos.
