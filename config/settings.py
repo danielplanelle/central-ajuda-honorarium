@@ -148,6 +148,10 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# A Central de Ajuda publicada é uma demonstração privada. O login é feito
+# pelo painel administrativo do Django, que só aceita usuários da equipe.
+LOGIN_URL = '/admin/login/'
+
 # Arquivos enviados pelos usuários, incluindo vídeos dos artigos
 MEDIA_URL = '/media/'
 

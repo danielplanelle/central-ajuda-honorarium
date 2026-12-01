@@ -1,5 +1,6 @@
 import unicodedata
 
+from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
@@ -16,6 +17,7 @@ def normalizar_busca(texto):
     )
 
 
+@login_required
 def inicio(request):
     # Categorias ativas que tenham ao menos 1 artigo publicado,
     # já com a contagem de artigos (uma única consulta).
@@ -46,6 +48,7 @@ def inicio(request):
     )
 
 
+@login_required
 def busca(request):
     consulta = request.GET.get("q", "").strip()
     termos = normalizar_busca(consulta).split()
@@ -78,6 +81,7 @@ def busca(request):
     )
 
 
+@login_required
 def categoria(request, categoria_id):
     categoria = get_object_or_404(Categoria, pk=categoria_id, ativa=True)
     artigos = categoria.artigos.filter(
@@ -91,6 +95,7 @@ def categoria(request, categoria_id):
     )
 
 
+@login_required
 def artigo(request, artigo_id):
     artigo = get_object_or_404(
         Artigo.objects.select_related("categoria"),

@@ -1,6 +1,8 @@
 """Conteúdo inicial da Central de Ajuda (baseado nos documentos do Painel de Propostas)."""
 
 CATEGORIAS = {
+    "Acesso ao sistema": "Entrada e uso da conta na plataforma.",
+    "Configurações": "Modelos e ajustes da proposta.",
     "Dados de envio": "Contratante, contatos e origem do cliente.",
     "Checklist": "Perguntas que definem os valores da proposta.",
     "Itens, pacotes e serviços": "Template, pacotes, serviços adicionais e bonificações.",
@@ -10,6 +12,35 @@ CATEGORIAS = {
 
 # (categoria, pergunta, resposta, passos, palavras_chave)
 ARTIGOS = [
+    (
+        "Acesso ao sistema",
+        "Como acessar minha conta?",
+        "Acesse a plataforma utilizando seu e-mail cadastrado e sua senha.",
+        [
+            "Abra a plataforma em https://app.honorarium.com.br/login.",
+            "Informe seu e-mail.",
+            "Digite a senha enviada no seu e-mail de boas-vindas.",
+            "Clique em Entrar.",
+        ],
+        "acesso, login, conta, senha",
+        "videos/Acessar-Conta.mov",
+    ),
+    (
+        "Configurações",
+        "Como incluir e visualizar um modelo de apresentação da proposta?",
+        "O template é o modelo usado para montar o documento da proposta. Na aba “Perfil do Template” você informa tipo de proposta, tributação e atividade, e é por esses dados que o sistema vincula o modelo à proposta de forma automática.",
+        [
+            "No menu lateral, em Administração, abra Configurações e clique em Templates de Proposta.",
+            "Clique em + Novo, no canto superior direito.",
+            "Na tela “Template da Proposta”, abra a aba Perfil do Template.",
+            "Em Descrição, informe um nome para o modelo e selecione o tipo de proposta.",
+            "Se necessário, selecione os tipos de tributação, atividade e a visibilidade por grupos.",
+            "Volte para a aba Editor de Texto e importe o arquivo PDF ou DOCX, se houver.",
+            "Clique em Salvar. Para conferir um modelo cadastrado, abra-o pela lista e clique em Imprimir.",
+        ],
+        "template, modelo de proposta, perfil do template, editor de texto, importar pdf, importar docx",
+        "videos/Novo-Modelo-Proposta.mov",
+    ),
     (
         "Dados de envio",
         "Como vinculo o contratante e defino quem recebe a proposta?",

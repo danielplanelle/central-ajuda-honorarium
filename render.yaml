@@ -6,7 +6,7 @@ services:
     region: ohio
     branch: main
     buildCommand: ./build.sh
-    startCommand: python manage.py migrate --noinput && python manage.py carregar_artigos --publicar && gunicorn config.wsgi:application
+    startCommand: python manage.py migrate --noinput && python manage.py configurar_acesso_producao && python manage.py carregar_artigos --publicar && gunicorn config.wsgi:application
     healthCheckPath: /
     autoDeployTrigger: commit
     envVars:
@@ -16,3 +16,9 @@ services:
         value: "False"
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
